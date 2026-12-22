@@ -1,0 +1,15 @@
+# Fundamentos de IA
+
+**Docente: Henry Carvajal Mora**  
+Maestría en Seguridad para Sistemas de Inteligencia Artificial  
+Universidad San Francisco de Quito (USFQ)
+
+La materia establece una base común en datos, aprendizaje automático y aprendizaje profundo. El curso aborda la preparación de datos, la regresión, la clasificación, el agrupamiento y la evaluación de modelos. Luego introduce redes neuronales, modelos preentrenados, IA generativa y agentes, con atención a la privacidad y la gestión de riesgos en sistemas de IA.
+
+## Laboratorios
+
+| Práctica | Duración | Materiales | Notebook |
+| --- | ---: | --- | --- |
+| 01. Machine Learning Fundamentals | 20 min | [Instrucciones y archivos](laboratorios/01-fundamentos-ml/README.md) | [Abrir en Colab](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/01-fundamentos-ml/laboratorio.ipynb) |
+
+Abre el notebook en Colab y ejecuta la primera celda para descargar los datos. Al terminar, usa **Archivo → Descargar → Descargar .ipynb** para guardar tu trabajo.
