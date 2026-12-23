@@ -25,21 +25,31 @@ Ejecuta primero la celda de descarga. Cuando termines, guarda tu copia desde **A
 
 Si el navegador muestra un archivo como texto, guárdalo con el nombre y la extensión de la tabla. Para trabajar en Jupyter local, coloca los tres conjuntos en una carpeta `datos/` junto al notebook. La celda inicial descargará solo los archivos que falten. Se requieren `pandas`, `openpyxl` y `matplotlib`.
 
-## Diccionario de datos
+## El problema y sus características
 
-Una fila representa una alerta generada durante el uso de un asistente de IA. Las características describen señales disponibles cuando se registró la alerta.
+Imagina un asistente de IA que recibe solicitudes y consulta documentos para responder. Sus controles pueden detener algunas solicitudes. Cuando el sistema registra una alerta, el equipo de monitoreo puede revisar qué estaba ocurriendo en ese momento. Por ejemplo, puede mirar cuántas solicitudes recibió el asistente y cuántas fueron bloqueadas.
 
-| Columna | Tipo y significado |
-| --- | --- |
-| `solicitudes_5min` | Entero. Número de solicitudes de la sesión en los cinco minutos anteriores. |
-| `bloqueos_5min` | Entero. Número de solicitudes de esa ventana que detuvieron los controles del asistente. |
-| `tokens_entrada` | Entero. Cantidad de tokens de la solicitud asociada a la alerta. |
-| `documentos_recuperados` | Entero. Número de documentos que recuperó el asistente para esa solicitud. Puede faltar en el CSV para simular registros incompletos. |
-| `similitud_max` | Decimal entre 0 y 1. Mayor similitud entre la solicitud y los documentos recuperados. |
-| `latencia_ms` | Entero. Tiempo de procesamiento de la solicitud, en milisegundos. |
-| `escalada_revision` | Objetivo categórico del CSV. Indica si el analista derivó la alerta a revisión especializada (`escalada` o `no_escalada`). |
-| `minutos_revision` | Objetivo numérico del CSV. Tiempo total de revisión de la alerta, en minutos. |
+**Cada fila representa una alerta simulada**, también llamada *instancia*. Una **característica** o *feature* es un dato que describe esa alerta y que ya está disponible antes de que el analista la revise. Algunas características resumen lo ocurrido en los cinco minutos anteriores. Otras describen la solicitud concreta asociada a la alerta.
 
-Para **clasificación**, el objetivo es `escalada_revision`. Para **regresión**, es `minutos_revision`. En ambos casos, las entradas son las seis señales anteriores a la revisión. Para **agrupamiento**, el Excel contiene solo las seis señales. El TXT reproduce un subconjunto de las filas del Excel para practicar la lectura de archivos tabulados.
+Esta tabla explica las seis características usando **una misma alerta del Excel** como ejemplo.
 
-Los datos son sintéticos y las variables objetivo simulan decisiones y tiempos de revisión. Para regenerar los archivos con la misma semilla, ejecuta `python generar_datos.py` con `pandas` y `openpyxl` instalados.
+| Característica | Qué mide | Ejemplo del Excel |
+| --- | --- | --- |
+| `solicitudes_5min` | Cuántas solicitudes recibió el asistente en esa sesión durante los cinco minutos anteriores a la alerta. | 20 solicitudes |
+| `bloqueos_5min` | Cuántas de esas solicitudes detuvieron los controles del asistente. Es una parte del total anterior. | 5 de las 20 solicitudes |
+| `tokens_entrada` | Longitud de la solicitud asociada a la alerta. Un *token* es una unidad de texto que usa el modelo, como una palabra, parte de una palabra o un signo. | 743 tokens |
+| `documentos_recuperados` | Cuántos documentos encontró el asistente al buscar información para esa solicitud. En algunas filas del CSV, este valor falta. | 3 documentos |
+| `similitud_max` | Puntaje de cercanía entre la solicitud y el documento recuperado más parecido. Va de 0 a 1. Cuanto mayor es el puntaje, mayor es el parecido medido por el sistema. | 0,659 |
+| `latencia_ms` | Tiempo que el asistente tardó en procesar la solicitud asociada a la alerta. Se mide en milisegundos. | 319 ms, aproximadamente 0,32 s |
+
+### Qué contiene cada archivo
+
+| Archivo | Qué contiene | Para qué lo usaremos |
+| --- | --- | --- |
+| CSV · `supervision.csv` | Seis características y dos resultados de la revisión humana. | Distinguir qué información entra al modelo y qué resultado podríamos predecir. |
+| Excel · `exploracion.xlsx` | Seis características de 240 alertas sin resultados de revisión. | Comparar alertas y buscar patrones entre las señales. |
+| TXT · `exploracion_practica.txt` | Una muestra de 72 filas del Excel con las mismas seis características. | Practicar la lectura de texto tabulado y comparar dos grupos de alertas. |
+
+En el CSV, los resultados se conocen **después** de la revisión. `escalada_revision` indica si el analista derivó la alerta a un especialista. Es la variable objetivo de **clasificación**. `minutos_revision` cuenta cuánto duró la revisión humana. Es la variable objetivo de **regresión**. La latencia mide el tiempo de procesamiento del asistente y la duración de la revisión mide el tiempo de trabajo humano.
+
+Los datos son sintéticos. Para regenerar los archivos con la misma semilla, ejecuta `python generar_datos.py` con `pandas` y `openpyxl` instalados.
