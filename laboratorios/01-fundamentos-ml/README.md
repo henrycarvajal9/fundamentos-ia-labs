@@ -27,7 +27,9 @@ Si el navegador muestra un archivo como texto, guárdalo con el nombre y la exte
 
 ## El problema y sus características
 
-Imagina un asistente de IA que recibe solicitudes y consulta documentos para responder. Sus controles pueden detener algunas solicitudes. Cuando el sistema registra una alerta, el equipo de monitoreo puede revisar qué estaba ocurriendo en ese momento. Por ejemplo, puede mirar cuántas solicitudes recibió el asistente y cuántas fueron bloqueadas.
+Imagina un asistente de IA que ayuda al personal de una empresa a consultar sus documentos. Una persona puede pedirle el procedimiento para solicitar vacaciones. Si, en cambio, le pide la nómina de otro empleado y su cuenta carece de permiso para consultarla, el control de acceso impide que el asistente entregue esa información. El sistema registra esa solicitud como **bloqueada**.
+
+Una **alerta** es un aviso que el equipo de monitoreo puede revisar. Un **bloqueo** es una acción automática del sistema sobre una solicitud. Por ejemplo, si en una sesión hubo 20 solicitudes en los cinco minutos previos a una alerta y se bloquearon 5, el registro dice que los controles detuvieron 5 de esas 20. El conteo ayuda al analista a decidir qué revisar. El motivo de cada bloqueo se tendría que comprobar en el registro correspondiente.
 
 **Cada fila representa una alerta simulada**, también llamada *instancia*. Una **característica** o *feature* es un dato que describe esa alerta y que ya está disponible antes de que el analista la revise. Algunas características resumen lo ocurrido en los cinco minutos anteriores. Otras describen la solicitud concreta asociada a la alerta.
 
@@ -36,7 +38,7 @@ Esta tabla explica las seis características usando **una misma alerta del Excel
 | Característica | Qué mide | Ejemplo del Excel |
 | --- | --- | --- |
 | `solicitudes_5min` | Cuántas solicitudes recibió el asistente en esa sesión durante los cinco minutos anteriores a la alerta. | 20 solicitudes |
-| `bloqueos_5min` | Cuántas de esas solicitudes detuvieron los controles del asistente. Es una parte del total anterior. | 5 de las 20 solicitudes |
+| `bloqueos_5min` | Cuántas de esas solicitudes fueron detenidas por los controles del asistente. El conteo incluye únicamente solicitudes de esa misma sesión y ventana de cinco minutos. | 5 de las 20 solicitudes |
 | `tokens_entrada` | Longitud de la solicitud asociada a la alerta. Un *token* es una unidad de texto que usa el modelo, como una palabra, parte de una palabra o un signo. | 743 tokens |
 | `documentos_recuperados` | Cuántos documentos encontró el asistente al buscar información para esa solicitud. En algunas filas del CSV, este valor falta. | 3 documentos |
 | `similitud_max` | Puntaje de cercanía entre la solicitud y el documento recuperado más parecido. Va de 0 a 1. Cuanto mayor es el puntaje, mayor es el parecido medido por el sistema. | 0,659 |
