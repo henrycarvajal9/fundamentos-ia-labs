@@ -12,6 +12,6 @@ La materia establece una base común en datos, aprendizaje automático y aprendi
 | --- | ---: | --- | --- |
 | 01. Machine Learning Fundamentals | 20 min | [Instrucciones y archivos](laboratorios/01-fundamentos-ml/README.md) | [Abrir en Colab](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/01-fundamentos-ml/laboratorio.ipynb) |
 | 02. Data Preparation and Linear Regression | Guiada y autónoma | [Instrucciones y archivos](laboratorios/02-data-preparation-linear-regression/README.md) | [Abrir en Colab](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/02-data-preparation-linear-regression/laboratorio.ipynb) |
-| 03. Classification with Logistic Regression | Guiada y autónoma | [Instrucciones y archivos](laboratorios/03-logistic-regression-classification/README.md) | [Abrir en Colab](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/03-logistic-regression-classification/laboratorio.ipynb) |
+| 03. Classification with Logistic Regression | Guiada | [Instrucciones y archivos](laboratorios/03-logistic-regression-classification/README.md) | [Abrir en Colab](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/03-logistic-regression-classification/laboratorio.ipynb) |
 
 Abre el notebook en Colab y ejecuta la primera celda para descargar los datos. Al terminar, usa **Archivo → Descargar → Descargar .ipynb** para guardar tu trabajo.

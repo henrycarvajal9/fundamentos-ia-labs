@@ -6,9 +6,9 @@
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/03-logistic-regression-classification/laboratorio.ipynb)
 
-El laboratorio usa regresión logística con scikit-learn para clasificar perfiles de dominios como legítimos o de phishing. Incluye una práctica guiada con comentarios en el código y un trabajo autónomo de repaso con preguntas y respuestas de referencia.
+El laboratorio usa regresión logística con scikit-learn para clasificar perfiles de dominios como legítimos o de phishing. La práctica guiada explica cómo leer las probabilidades, la matriz de confusión y las métricas mediante ejemplos, preguntas y código comentado.
 
-Ejecuta la primera celda para descargar la muestra didáctica desde GitHub. Prueba las actividades de la parte B y contrasta tus respuestas. Para guardar tu práctica, usa **Archivo → Descargar → Descargar .ipynb** con las salidas guardadas.
+Ejecuta la primera celda para descargar la muestra didáctica desde GitHub. Ejecuta las secciones en orden y contrasta tus respuestas con los ejemplos. Para guardar tu práctica, usa **Archivo → Descargar → Descargar .ipynb** con las salidas guardadas.
 
 | Archivo | Uso | Descarga |
 | --- | --- | --- |
@@ -23,6 +23,6 @@ Muestra adaptada de **Arvind Prasad y Shalini Chandra (2024), PhiUSIIL Phishing 
 
 La adaptación usa registros HTTPS. Normaliza los dominios a minúsculas, quita el prefijo `www.` y el punto final, y conserva los dominios con un nombre ASCII y un sufijo público reconocible. Se extrajo el dominio registrado con tldextract 5.3.1, usando su lista de sufijos incluida en el paquete. Después se tomaron 16.000 filas de las 184.068 elegibles con semilla 2026. Se calcularon seis indicadores a partir del dominio, se reemplazó su identificador por un código numérico y se recodificó la etiqueta a **1 = phishing, 0 = legítimo**. El CSV contiene los indicadores y los códigos, con 4.303 registros de phishing y 11.697 legítimos.
 
-Las dos cohortes se formaron mediante `StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=41)`. Cada dominio registrado pertenece a una sola cohorte. El notebook vuelve a separar cada cohorte por grupos para construir entrenamiento, validación y prueba. Los códigos de grupo se usan para la separación.
+Las dos cohortes se formaron mediante `StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=41)`. Cada dominio registrado pertenece a una sola cohorte. El notebook usa los 8.000 registros de la cohorte guiada y los separa por dominio para construir entrenamiento, validación y prueba. Los códigos de grupo se usan para la separación.
 
 Archivo fuente UCI `phiusiil+phishing+url+dataset.zip`. SHA-256 `0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a`.
