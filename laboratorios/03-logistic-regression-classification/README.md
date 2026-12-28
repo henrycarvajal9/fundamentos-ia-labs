@@ -6,9 +6,9 @@
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/henrycarvajal9/fundamentos-ia-labs/blob/main/laboratorios/03-logistic-regression-classification/laboratorio.ipynb)
 
-El laboratorio usa regresión logística con scikit-learn para clasificar perfiles de dominios como legítimos o de phishing. Incluye una práctica guiada, un trabajo autónomo de **100 puntos** y dos ejercicios complementarios para casa **sin calificación**.
+El laboratorio usa regresión logística con scikit-learn para clasificar perfiles de dominios como legítimos o de phishing. Incluye una práctica guiada con comentarios en el código y un trabajo autónomo de repaso con preguntas y respuestas de referencia.
 
-Ejecuta la primera celda para descargar la muestra didáctica desde GitHub. Completa las actividades y los puntos de control de la parte B. Para entregar, usa **Archivo → Descargar → Descargar .ipynb** con las salidas guardadas.
+Ejecuta la primera celda para descargar la muestra didáctica desde GitHub. Prueba las actividades de la parte B y contrasta tus respuestas. Para guardar tu práctica, usa **Archivo → Descargar → Descargar .ipynb** con las salidas guardadas.
 
 | Archivo | Uso | Descarga |
 | --- | --- | --- |
